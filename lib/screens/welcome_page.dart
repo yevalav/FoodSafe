@@ -59,12 +59,108 @@ class WelcomeScreen extends StatelessWidget {
                       size: 30,
                     ),
                   ),
-                  const Spacer(), // TEXTE
-                  // BUTTONS
+                  const Spacer(),
+                  const Text(
+                    'SAFEFOOD',
+                    style: TextStyle(
+                      fontSize: 12,
+                      letterSpacing: 2,
+                      fontWeight: FontWeight.w600,
+                      color: kGreen,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Sicher essen.\nOhne Sorgen.',
+                    style: TextStyle(
+                      fontSize: 36,
+                      height: 1.1,
+                      fontWeight: FontWeight.w800,
+                      color: kTextDark,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Scanne Produkte und erfahre sofort, ob sie zu deinen '
+                    'Allergien passen.',
+                    style: TextStyle(
+                      fontSize: 16,
+                      height: 1.4,
+                      color: kTextGrey,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  const _Bullet('Barcode scannen'),
+                  const _Bullet('Eigenes Allergen-Profil'),
+                  const _Bullet('Sichere Alternativen finden'),
+                  const SizedBox(height: 32),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        // TODO: zur Registrierung wechseln
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: kGreen,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: const StadiumBorder(),
+                        textStyle: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      child: const Text('Los geht\'s'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Center(
+                    child: TextButton(
+                      onPressed: () {
+                        // TODO: zum Login wechseln
+                      },
+                      child: const Text(
+                        'Ich habe schon ein Konto',
+                        style: TextStyle(
+                          color: kGreen,
+                          decoration: TextDecoration.underline,
+                          decorationColor: kGreen,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                 ],
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Bullet extends StatelessWidget {
+  final String text;
+  const _Bullet(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: const BoxDecoration(
+              color: kGreen,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(text, style: const TextStyle(fontSize: 15, color: kTextDark)),
         ],
       ),
     );
