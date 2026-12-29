@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'registration_page.dart';
 
 const Color kGreen = Color(0xFF1E7A4F);
 const Color kBackground = Color(0xFFF2F7F2);
@@ -99,8 +100,15 @@ class WelcomeScreen extends StatelessWidget {
                     height: 54,
                     child: ElevatedButton(
                       onPressed: () {
-                        // TODO: zur Registrierung wechseln
-                      },
+                       Navigator.push(
+                        context,
+                         MaterialPageRoute(
+                          builder: (context) {
+                           return const RegistrationPage();
+                           },
+                   ),
+                 );
+              },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: kGreen,
                         foregroundColor: Colors.white,
