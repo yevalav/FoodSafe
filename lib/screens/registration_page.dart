@@ -1,23 +1,20 @@
-
 import 'package:flutter/material.dart';
+
+import 'home_page.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
 
   @override
-  State<RegistrationPage> createState() =>
-      _RegistrationPageState();
+  State<RegistrationPage> createState() => _RegistrationPageState();
 }
 
 class _RegistrationPageState extends State<RegistrationPage> {
-  final TextEditingController nameController =
-      TextEditingController();
+  final TextEditingController nameController = TextEditingController();
 
-  final TextEditingController usernameController =
-      TextEditingController();
+  final TextEditingController usernameController = TextEditingController();
 
-  final TextEditingController otherAllergyController =
-      TextEditingController();
+  final TextEditingController otherAllergyController = TextEditingController();
 
   final List<String> allergies = [
     'Erdnüsse',
@@ -51,10 +48,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
       backgroundColor: const Color(0xFFF2F8F4),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 24,
-            vertical: 20,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -113,10 +107,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
               const Text(
                 'Erstelle dein Profil, damit wir dir passende '
                 'Produktempfehlungen geben können.',
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Color(0xFF626B66),
-                ),
+                style: TextStyle(fontSize: 18, color: Color(0xFF626B66)),
               ),
 
               const SizedBox(height: 35),
@@ -186,10 +177,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
               const Text(
                 'Wähle alle Allergien aus, die auf dich zutreffen.',
-                style: TextStyle(
-                  fontSize: 15,
-                  color: Color(0xFF626B66),
-                ),
+                style: TextStyle(fontSize: 15, color: Color(0xFF626B66)),
               ),
 
               const SizedBox(height: 15),
@@ -198,8 +186,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: allergies.length,
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   childAspectRatio: 2.8,
                   crossAxisSpacing: 10,
@@ -214,8 +201,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       horizontal: -3,
                       vertical: -3,
                     ),
-                    materialTapTargetSize:
-                        MaterialTapTargetSize.shrinkWrap,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     title: Text(
                       allergy,
                       style: const TextStyle(
@@ -238,9 +224,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 },
               ),
 
-              if (selectedAllergies.contains(
-                'Weitere (selbst eingeben)',
-              ))
+              if (selectedAllergies.contains('Weitere (selbst eingeben)'))
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: TextField(
@@ -264,11 +248,21 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 height: 55,
                 child: ElevatedButton(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Registrierung wird später eingerichtet.',
+                    final name = nameController.text.trim();
+
+                    if (name.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Bitte gib deinen Namen ein.'),
                         ),
+                      );
+                      return;
+                    }
+
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => HomeScreen(name: name),
                       ),
                     );
                   },
@@ -281,10 +275,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   ),
                   child: const Text(
                     'Konto erstellen',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
